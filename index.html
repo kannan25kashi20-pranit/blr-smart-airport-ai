@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLR Smart Airport AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#081426;color:white}
+header{padding:22px;background:#102b4c;text-align:center}
+header h1{margin:0;color:#65d5ff}
+header p{color:#c6d8e8;font-size:14px}
+main{max-width:650px;margin:auto;padding:18px}
+.card{background:#12243b;border:1px solid #294766;border-radius:16px;padding:18px;margin:15px 0}
+h2{color:#65d5ff;font-size:20px}
+#chat{height:340px;overflow-y:auto;padding:10px;background:#091a2c;border-radius:12px}
+.msg{padding:12px;margin:9px 0;border-radius:12px;line-height:1.5;white-space:pre-wrap}
+.bot{background:#193957}
+.user{background:#075b83;text-align:right}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{min-width:0;flex:1;padding:14px;border-radius:10px;border:0;font-size:15px}
+button{padding:13px;border:0;border-radius:10px;background:#00a8df;color:white;font-weight:bold}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{background:#234666}
+small{color:#a9bfd3}
+footer{text-align:center;color:#9eb4c9;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>✈ BLR Smart Airport AI</h1>
+<p>Your digital passenger assistance prototype</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Welcome to Bengaluru Airport</h2>
+<p>How can I help you today?</p>
+<small>This is an independent demonstration prototype, not an official airport service.</small>
+</div>
+
+<div class="card">
+<h2>Airport Assistant</h2>
+<div id="chat">
+<div class="msg bot">Hello! 👋 Welcome to BLR Smart Airport AI.
+
+Ask me about baggage, transport, airport facilities or passenger assistance.</div>
+</div>
+<div class="controls">
+<input id="question" placeholder="Ask your airport question..." />
+<button onclick="send()">Send</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Quick Questions</h2>
+<div class="quick">
+<button onclick="ask('baggage')">Baggage</button>
+<button onclick="ask('transport')">Transport</button>
+<button onclick="ask('terminal')">Terminal</button>
+<button onclick="ask('facilities')">Facilities</button>
+<button onclick="ask('accessibility')">Accessibility</button>
+<button onclick="ask('emergency')">Emergency help</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Important information</h2>
+<p>For live flight information, security assistance and urgent help, use official Bengaluru Airport information channels or speak to airport staff.</p>
+<p><small>This prototype does not access live flight systems or airport internal data.</small></p>
+</div>
+</main>
+
+<footer>BLR Smart Airport AI | Free Prototype | Version 1.0</footer>
+
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("question");
+
+function reply(q){
+q=q.toLowerCase();
+
+if(q.includes("baggage")||q.includes("luggage"))
+return "Baggage help: Check your airline's baggage allowance and restrictions before travelling. For missing or delayed baggage, contact your airline's baggage service desk.";
+
+if(q.includes("transport")||q.includes("taxi")||q.includes("bus"))
+return "Transport help: Bengaluru Airport has transport options such as airport buses, taxis and private vehicles. Check official airport or transport operator information for current routes, fares and availability.";
+
+if(q.includes("terminal"))
+return "Terminal help: Check your flight ticket and airline information to confirm your departure or arrival terminal. Follow airport signboards or ask airport staff if you need directions.";
+
+if(q.includes("facilit")||q.includes("food")||q.includes("shop"))
+return "Airport facilities: Passenger facilities may include food outlets, shops, washrooms and waiting areas. Check the official airport directory for current locations and availability.";
+
+if(q.includes("access")||q.includes("wheelchair")||q.includes("disabil"))
+return "Accessibility help: Passengers needing wheelchair or other special assistance should contact their airline before travelling. Airport staff can guide you to the appropriate assistance point.";
+
+if(q.includes("emergency")||q.includes("medical")||q.includes("help"))
+return "For an emergency or medical concern, immediately contact airport staff or airport security. This demonstration cannot contact emergency services.";
+
+if(q.includes("flight")||q.includes("status")||q.includes("delay"))
+return "I cannot access live flight status yet. Please check your airline's official website or the official Bengaluru Airport website for updated information.";
+
+if(q.includes("hello")||q.includes("hi"))
+return "Hello! Welcome to BLR Smart Airport AI. How can I assist you?";
+
+return "I'm still learning! Please ask about baggage, transport, terminals, facilities, accessibility or flight information. For accurate current details, check official airport sources.";
+}
+
+function add(text,type){
+const div=document.createElement("div");
+div.className="msg "+type;
+div.textContent=text;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+
+function ask(q){
+add(q,"user");
+add(reply(q),"bot");
+}
+
+function send(){
+const q=input.value.trim();
+if(!q)return;
+ask(q);
+input.value="";
+}
+
+input.addEventListener("keydown",function(e){
+if(e.key==="Enter")send();
+});
+</script>
+</body>
+</html>
